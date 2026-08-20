@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CFG Challenge</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="game-container">
+
+    <!-- START SCREEN -->
+    <div id="startScreen" class="start-screen">
+
+        <div class="start-orb orb-1"></div>
+        <div class="start-orb orb-2"></div>
+        <div class="start-orb orb-3"></div>
+
+        <div class="start-content">
+
+            <div class="start-badge">
+                Context-Free Grammar
+            </div>
+
+            <h1 class="start-title">
+                CFG <span>CHALLENGE</span>
+            </h1>
+
+            <p class="start-subtitle">
+                Sulayi kung kabalo ka mo-validate og mga strings gikan
+                sa grammar. VALID o INVALID?
+            </p>
+
+            <div class="start-grammar">
+                G = ({S}, {a,b}, P, S)<br>
+                S → aSb &nbsp;|&nbsp; S → ε
+            </div>
+
+            <button class="start-btn" onclick="beginGame()">
+                <span>▶ START GAME</span>
+            </button>
+
+            <div class="start-meta">
+                50 questions &middot; type the string &middot; tap VALID or INVALID
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- GAME SCREEN -->
+    <div id="gameScreen" style="display:none;">
+
+        <div class="header">
+
+            <div>
+                <div class="title">CFG CHALLENGE</div>
+                <div class="subtitle">
+                    Context-Free Grammar Quiz
+                </div>
+            </div>
+
+            <div class="score-box" id="scoreBox">
+                <div class="score-label">Score</div>
+                <div class="score" id="score">0</div>
+            </div>
+
+        </div>
+
+
+        <!-- PROGRESS -->
+
+        <div class="progress-area">
+
+            <div class="progress-info">
+
+                <span id="questionCounter">
+                    Question 1 of 50
+                </span>
+
+                <span id="percentage">
+                    0%
+                </span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill"
+                    id="progressFill">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- GRAMMAR -->
+
+        <div class="grammar-card">
+
+            <div class="grammar-title">
+                Given CFG
+            </div>
+
+            <div class="grammar">
+
+                G = ({S}, {a,b}, P, S)
+
+                <br>
+
+                P:
+
+                <br>
+
+                S → aSb
+
+                <br>
+
+                S → ε
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION -->
+
+        <div class="question-card">
+
+            <div
+                class="question-number"
+                id="questionNumber">
+
+                QUESTION 1
+
+            </div>
+
+
+            <div
+                class="question"
+                id="questionText">
+
+            </div>
+
+
+            <!-- PLAYER INPUT -->
+
+            <div class="input-area">
+
+                <label class="input-label">
+
+                    Type the string mentioned in the question:
+
+                </label>
+
+                <input
+                    type="text"
+                    id="answerInput"
+                    class="answer-input"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Type the string here..."
+                >
+
+                <div
+                    id="inputError"
+                    class="error-message">
+
+                </div>
+
+                <div
+                    id="autoSkipToast"
+                    class="auto-skip-toast">
+
+                    <div class="spinner"></div>
+
+                    <span id="autoSkipToastText">
+                        Sayop ang string nga gi-type — automatic wrong.
+                        Moadto sa sunod nga pangutana...
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+                <button
+                    class="answer-btn valid-btn"
+                    id="validButton"
+                    onclick="submitAnswer('VALID')">
+
+                    VALID
+
+                </button>
+
+
+                <button
+                    class="answer-btn invalid-btn"
+                    id="invalidButton"
+                    onclick="submitAnswer('INVALID')">
+
+                    INVALID
+
+                </button>
+
+            </div>
+
+
+            <!-- RESULT -->
+
+            <div
+                id="result"
+                class="result">
+
+
+                <div
+                    id="resultTitle"
+                    class="result-title">
+
+                </div>
+
+
+                <div class="answer-info">
+
+                    <div class="answer-info-box">
+
+                        <small>
+                            Your Answer
+                        </small>
+
+                        <strong
+                            id="yourAnswer">
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="answer-info-box">
+
+                        <small>
+                            Correct Answer
+                        </small>
+
+                        <strong
+                            id="correctAnswer">
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EXPLANATION -->
+
+                <div class="section">
+
+                    <div class="section-title">
+                        Explanation
+                    </div>
+
+                    <div
+                        class="explanation"
+                        id="explanation">
+
+                    </div>
+
+                </div>
+
+
+                <!-- DERIVATION -->
+
+                <div
+                    class="section"
+                    id="derivationSection">
+
+                    <div class="section-title">
+                        Derivation
+                    </div>
+
+                    <div
+                        class="derivation"
+                        id="derivation">
+
+                    </div>
+
+                </div>
+
+
+                <!-- PARSE TREE -->
+
+                <div
+                    class="section"
+                    id="parseTreeSection">
+
+                    <div class="section-title">
+                        Parse Tree
+                    </div>
+
+                    <div
+                        class="parse-tree"
+                        id="parseTree">
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="next-btn"
+                    id="nextButton"
+                    onclick="nextQuestion()">
+
+                    NEXT QUESTION
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- GAME OVER -->
+
+    <div
+        id="gameOver"
+        class="game-over">
+
+        <h2>
+            GAME COMPLETE!
+        </h2>
+
+        <div
+            class="final-score"
+            id="finalScore">
+
+            0 / 50
+
+        </div>
+
+        <div class="final-details">
+
+            <div id="finalCorrect"></div>
+
+            <div id="finalWrong"></div>
+
+        </div>
+
+        <button
+            class="play-again-btn"
+            onclick="startGame()">
+
+            PLAY AGAIN
+
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
